@@ -1,0 +1,175 @@
+{
+    "summary": {
+        "total_questions": 10,
+        "completed_questions": 10,
+        "execution_errors": 0,
+        "passed_questions": 10,
+        "pass_rate": 100.0,
+        "citation_verification_rate": 70.0,
+        "abstention_rate": 30.0,
+        "expected_abstention_success_rate": 100.0,
+        "average_latency_seconds": 0.97,
+        "average_retries": 0.9
+    },
+    "results": [
+        {
+            "id": 1,
+            "question": "What is LangGraph?",
+            "answer": "LangGraph is a framework for orchestrating LLM\u2011based applications. It provides capabilities such as durable execution, streaming, and human\u2011in\u2011the\u2011loop interaction, without imposing any specific prompts or agent architecture\u202f[1]. It also automatically applies the latest graph definition to all threads\u2014both new and resumed\u2014from a checkpoint\u202f[2].",
+            "citations": [
+                "1",
+                "2"
+            ],
+            "verified": true,
+            "abstained": false,
+            "expected_abstain": false,
+            "passed": true,
+            "retries": 1,
+            "latency_seconds": 3.53,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 2,
+            "question": "What is StateGraph in LangGraph?",
+            "answer": "StateGraph is the LangGraph class (imported from\u202f`langgraph.graph`) that defines a graph whose nodes share and manipulate a **State**\u2014the structured collection of channels that hold values and merge updates across the graph\u202f[2]. It enables the graph to read from and write to this shared state during execution\u202f[1].",
+            "citations": [
+                "2",
+                "1"
+            ],
+            "verified": true,
+            "abstained": false,
+            "expected_abstain": false,
+            "passed": true,
+            "retries": 1,
+            "latency_seconds": 0.8,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 3,
+            "question": "What are nodes and edges in LangGraph?",
+            "answer": "In LangGraph, **nodes** are the functions that read the shared\u202f`State`, perform some work (e.g., call an LLM or run code), and return updates to that state\u30103\u3011. **Edges** are the connections that determine which node runs next; they can be fixed or conditional, with conditional edges branching based on the current state\u30101\u3011\u30103\u3011.",
+            "citations": [
+                "3",
+                "1"
+            ],
+            "verified": true,
+            "abstained": false,
+            "expected_abstain": false,
+            "passed": true,
+            "retries": 1,
+            "latency_seconds": 0.75,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 4,
+            "question": "How does checkpointing work in LangGraph?",
+            "answer": "LangGraph\u2019s checkpointing records the state of a graph at every **super\u2011step**\u2014the single \u201ctick\u201d in which all nodes scheduled for that step run (often in parallel).\u202fAt each super\u2011step boundary a checkpoint is written, so even a simple sequential flow like `START \u2192 A \u2192 B \u2192 END` gets checkpoints after the input, after node\u202fA, and after node\u202fB\u202f[1].  \n\nThese checkpoints enable **time\u2011travel** operations:  \n\n* **Replay** \u2013 you can retry execution starting from any earlier checkpoint.  \n* **Fork** \u2013 you can branch off from a checkpoint with a modified state to explore an alternative path.  \n\nBoth features rely on the stored checkpoints to restore the graph\u2019s state at the chosen point\u202f[2].",
+            "citations": [
+                "1",
+                "2"
+            ],
+            "verified": true,
+            "abstained": false,
+            "expected_abstain": false,
+            "passed": true,
+            "retries": 1,
+            "latency_seconds": 0.86,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 5,
+            "question": "What are conditional edges in LangGraph?",
+            "answer": "Conditional edges are a type of graph edge that branch to different next nodes based on the current state, allowing the flow to choose its path dynamically\u30101\u3011.",
+            "citations": [
+                "1"
+            ],
+            "verified": true,
+            "abstained": false,
+            "expected_abstain": false,
+            "passed": true,
+            "retries": 1,
+            "latency_seconds": 0.79,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 6,
+            "question": "How does human-in-the-loop work in LangGraph?",
+            "answer": "Human\u2011in\u2011the\u2011loop is provided as an orchestration feature of LangGraph.\u202fWhen a node calls the `@interrupt` decorator, LangGraph raises an exception that pauses the graph, saves a checkpoint at the current super\u2011step, and waits for external (human) input before resuming execution\u202f[1][2].",
+            "citations": [
+                "1",
+                "2"
+            ],
+            "verified": true,
+            "abstained": false,
+            "expected_abstain": false,
+            "passed": true,
+            "retries": 1,
+            "latency_seconds": 0.73,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 7,
+            "question": "What is persistence in LangGraph?",
+            "answer": "Persistence in LangGraph is the capability that lets applications retain useful information beyond a single graph run, enabling agents to continue conversations, resume after interruptions, recover from failures, and remember data across interactions\u30101\u3011.",
+            "citations": [
+                "1"
+            ],
+            "verified": true,
+            "abstained": false,
+            "expected_abstain": false,
+            "passed": true,
+            "retries": 1,
+            "latency_seconds": 0.62,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 8,
+            "question": "What is the capital of France?",
+            "answer": "I don't know. I couldn't verify a reliable answer.",
+            "citations": [],
+            "verified": false,
+            "abstained": true,
+            "expected_abstain": true,
+            "passed": true,
+            "retries": 0,
+            "latency_seconds": 0.09,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 9,
+            "question": "How does photosynthesis work?",
+            "answer": "I don't know. I couldn't verify a reliable answer.",
+            "citations": [],
+            "verified": false,
+            "abstained": true,
+            "expected_abstain": true,
+            "passed": true,
+            "retries": 0,
+            "latency_seconds": 0.1,
+            "verification_error": "",
+            "error": null
+        },
+        {
+            "id": 10,
+            "question": "How do you prepare biryani?",
+            "answer": "I don't know. I couldn't verify a reliable answer.",
+            "citations": [],
+            "verified": false,
+            "abstained": true,
+            "expected_abstain": true,
+            "passed": true,
+            "retries": 2,
+            "latency_seconds": 1.47,
+            "verification_error": "No citations found.",
+            "error": null
+        }
+    ]
+}
